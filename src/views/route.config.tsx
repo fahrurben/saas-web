@@ -1,6 +1,8 @@
 import { createBrowserRouter } from "react-router";
 import App from "../App";
 import Login from "../views/login/login.view";
+import MainLayout from "./layout/main-layout";
+import HomeView from "./home/home-view";
 
 const routeConfig = createBrowserRouter([
   {
@@ -9,7 +11,13 @@ const routeConfig = createBrowserRouter([
   },
   {
     path: "/",
-    Component: App,
+    Component: MainLayout,
+    children: [
+      {
+        path: "/",
+        Component: HomeView,
+      },
+    ],
   },
 ]);
 
