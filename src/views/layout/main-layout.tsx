@@ -35,7 +35,7 @@ const SideBar = () => {
         <SideNavItem label="Projects" icon={FolderIcon} href="#" />
       </SideNavSection>
       <SideNavSection title="Organization">
-        <SideNavItem label="Team" icon={UsersIcon} href="#" />
+        <SideNavItem label="Team" icon={UsersIcon} href="/users" />
         <SideNavItem label="Settings" icon={SettingsIcon} href="#" />
       </SideNavSection>
     </SideNav>

@@ -3,6 +3,7 @@ import App from "../App";
 import Login from "../views/login/login.view";
 import MainLayout from "./layout/main-layout";
 import HomeView from "./home/home-view";
+import UserListView from "./users/user-list-view";
 
 const routeConfig = createBrowserRouter([
   {
@@ -16,6 +17,10 @@ const routeConfig = createBrowserRouter([
       {
         path: "/",
         Component: HomeView,
+      },
+      {
+        path: "/users",
+        Component: UserListView,
       },
     ],
   },
