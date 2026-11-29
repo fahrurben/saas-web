@@ -1,4 +1,5 @@
 import {
+  useMutation,
   useQuery,
   type UseQueryOptions,
   type UseQueryResult,
@@ -22,3 +23,19 @@ export function useAuthenticatedQuery<TData = unknown, TError = Error>(
     ...options,
   });
 }
+
+/**
+export function useAuthenticatedMutation<
+  TData = unknown,
+  TError = Error,
+  TVariables = unknown,
+>(mutationFn: TVariables, onSuccess: any, onError: any) {
+  return useMutation({
+    mutationFn: async (data) => {
+      mutationFn(data);
+    },
+    onSuccess: onSuccess,
+    onError: onError,
+  });
+}
+*/

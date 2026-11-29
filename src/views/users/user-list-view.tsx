@@ -1,4 +1,12 @@
-import { Heading, Text, VStack } from "@astryxdesign/core";
+import {
+  Button,
+  Dialog,
+  Heading,
+  HStack,
+  Text,
+  useImperativeDialog,
+  VStack,
+} from "@astryxdesign/core";
 import {
   paginateData,
   proportional,
@@ -13,12 +21,14 @@ import { useGetUsersService } from "../../services/api/users";
 import { useAuthProtected } from "../../services/auth/auth-context";
 import { PAGE_SIZE } from "../../services/constant";
 import type { User } from "../../services/types/user";
+import InviteModal from "./invite-modal";
 
 const UserListView = () => {
   useAuthProtected();
   const [page, setPage] = useState(1);
+  const [isInviteModalOpen, setIsInviteModalOpen] = useState(false);
 
-  const { data: { results: users } = {} } = useGetUsersService(page);
+  const { data: { results: users } = {}, refetch } = useGetUsersService(page);
 
   const plugin = useTablePagination<User>({
     page,
@@ -48,18 +58,39 @@ const UserListView = () => {
     },
   ];
 
+  const refresh = () => {
+    refetch();
+  };
+
   useEffect(() => {}, []);
 
   return (
-    <VStack gap={4} padding={6}>
-      <Heading level={2}>User</Heading>
-      <Table
-        data={paginateData(users ?? [], page, PAGE_SIZE)}
-        columns={columns}
-        idKey="id"
-        plugins={{ pagination: plugin }}
-      />
-    </VStack>
+    <div>
+      <VStack gap={4} padding={6}>
+        <HStack gap={2}>
+          <Heading level={2}>User</Heading>
+          <Button label="Invite" onClick={() => setIsInviteModalOpen(true)} />
+        </HStack>
+
+        <Table
+          data={paginateData(users ?? [], page, PAGE_SIZE)}
+          columns={columns}
+          idKey="id"
+          plugins={{ pagination: plugin }}
+        />
+      </VStack>
+      <Dialog
+        isOpen={isInviteModalOpen}
+        onOpenChange={() => {}}
+        purpose="form"
+        width={480}
+      >
+        <InviteModal
+          onClose={() => setIsInviteModalOpen(false)}
+          refresh={refresh}
+        />
+      </Dialog>
+    </div>
   );
 };
 
