@@ -3,28 +3,21 @@ import { DialogHeader } from "@astryxdesign/core/Dialog";
 import * as yup from "yup";
 
 import {
+  HStack,
   Layout,
   LayoutContent,
   LayoutFooter,
-  HStack,
   VStack,
 } from "@astryxdesign/core/Layout";
-import FormTextInput from "../../components/form/form-text-input";
-import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
+import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { onFormError } from "../../common/helpers";
 import FormDateInput from "../../components/form/form-date-input";
 import FormSelectInput from "../../components/form/form-select-input";
-import { GENDER_OPTIONS } from "../../services/constant";
+import FormTextInput from "../../components/form/form-text-input";
 import { useInviteUserService } from "../../services/api/users";
-import type {
-  QueryObserverResult,
-  RefetchOptions,
-} from "@tanstack/react-query";
-import type { InfinityPaginationType } from "../../services/types/infinity-pagination-type";
-import type { User } from "../../services/types/user";
-import type { AxiosError } from "axios";
-import type { ApiErrorResponse } from "../../services/types/common";
+import { GENDER_OPTIONS } from "../../services/constant";
 
 type InviteFormData = {
   email: string;
@@ -71,31 +64,9 @@ function InviteModal({
     refresh();
   };
 
-  const onInviteSubmitError = (error: AxiosError<ApiErrorResponse>) => {
-    if (error.response?.data?.extra?.fields) {
-      const [[firstKey, firstValue]] = Object.entries(
-        error.response.data?.extra?.fields,
-      );
-
-      toast({
-        body: `${firstValue}`,
-        type: "error",
-        isAutoHide: true,
-        autoHideDuration: 3000,
-      });
-    } else {
-      toast({
-        body: `${error.response?.data?.message}`,
-        type: "error",
-        isAutoHide: true,
-        autoHideDuration: 3000,
-      });
-    }
-  };
-
   const inviteMutation = useInviteUserService(
     onInviteSubmitSuccess,
-    onInviteSubmitError,
+    onFormError,
   );
 
   const onSubmit = (formData: InviteFormData) => {

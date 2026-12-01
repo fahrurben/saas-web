@@ -31,3 +31,21 @@ export function useInviteUserService(
     onError: onError,
   });
 }
+
+export function useRegisterService(
+  onSuccess: OnSuccessCallback,
+  onError: OnErrorCallback,
+) {
+  const endpoint = `${API_URL}/accounts/register`;
+
+  const mutationFn = async (data: Record<string, unknown>) => {
+    const response = await apiClient.post(endpoint, data);
+    return response.data;
+  };
+
+  return useMutation({
+    mutationFn: mutationFn,
+    onSuccess: onSuccess,
+    onError: onError,
+  });
+}

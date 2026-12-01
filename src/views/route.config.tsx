@@ -4,11 +4,16 @@ import Login from "../views/login/login.view";
 import MainLayout from "./layout/main-layout";
 import HomeView from "./home/home-view";
 import UserListView from "./users/user-list-view";
+import RegisterView from "./register/register-view";
 
 const routeConfig = createBrowserRouter([
   {
     path: "/login",
     Component: Login,
+  },
+  {
+    path: "/register",
+    Component: RegisterView,
   },
   {
     path: "/",

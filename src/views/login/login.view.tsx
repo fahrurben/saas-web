@@ -12,6 +12,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../services/auth/auth-context";
 import { useNavigate } from "react-router";
+import { sleep } from "../../common/helpers";
 
 type LoginFormData = {
   email: string;
@@ -39,6 +40,7 @@ const LoginView = () => {
   const onSubmit = async (data: any) => {
     try {
       await login(data.email, data.password);
+      await sleep(500);
       navigate("/");
     } catch (e) {
       alert((e as Error).message);

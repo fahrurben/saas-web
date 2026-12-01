@@ -52,8 +52,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const resId = apiClient.interceptors.response.use(
       (res) => res,
-      (err) => {
-        if (err.response?.status === 401) logout();
+      async (err) => {
+        if (err.response?.status === 401) {
+          let newToken = "";
+          if (refreshToken) {
+            newToken = await doRefreshToken(refreshToken);
+          }
+
+          if (newToken === "") {
+            logout();
+          }
+        }
         return Promise.reject(err);
       },
     );

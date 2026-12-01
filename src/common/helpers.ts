@@ -1,3 +1,34 @@
+import { useToast } from "@astryxdesign/core";
+import type { AxiosError } from "axios";
+import type { ApiErrorResponse } from "../services/types/common";
+
 export function boolLabel(val: boolean): string {
   return val === true ? "Yes" : "No";
 }
+
+export function sleep(ms: number) {
+  new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export const onFormError = (error: AxiosError<ApiErrorResponse>) => {
+  const toast = useToast();
+  if (error.response?.data?.extra?.fields) {
+    const [[firstKey, firstValue]] = Object.entries(
+      error.response.data?.extra?.fields,
+    );
+
+    toast({
+      body: `${firstValue}`,
+      type: "error",
+      isAutoHide: true,
+      autoHideDuration: 3000,
+    });
+  } else {
+    toast({
+      body: `${error.response?.data?.message}`,
+      type: "error",
+      isAutoHide: true,
+      autoHideDuration: 3000,
+    });
+  }
+};
