@@ -1,6 +1,7 @@
 import { useToast } from "@astryxdesign/core";
 import type { AxiosError } from "axios";
 import type { ApiErrorResponse } from "../services/types/common";
+import { useEffect, useState } from "react";
 
 export function boolLabel(val: boolean): string {
   return val === true ? "Yes" : "No";
@@ -32,3 +33,14 @@ export const onFormError = (error: AxiosError<ApiErrorResponse>) => {
     });
   }
 };
+
+export function debounceValue<T>(value: T, delay = 300) {
+  const [debouncedValue, setDebouncedValue] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebouncedValue(value), delay);
+    return () => clearTimeout(timer);
+  }, [value, delay]);
+
+  return debouncedValue;
+}

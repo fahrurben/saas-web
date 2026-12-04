@@ -1,3 +1,8 @@
+export type Group = {
+  id: number;
+  name: string;
+};
+
 export type User = {
   id?: number;
   email: string;
@@ -6,6 +11,7 @@ export type User = {
   full_name: string;
   is_active: boolean;
   is_verified: boolean;
+  groups: Array<Group>;
   created_at: Date;
   updated_at: Date;
 };
