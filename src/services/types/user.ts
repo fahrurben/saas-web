@@ -15,3 +15,11 @@ export type User = {
   created_at: Date;
   updated_at: Date;
 };
+
+export type Profile = {
+  id?: number;
+  company_id: number;
+  user: User;
+  birthday: Date;
+  gender: string;
+};

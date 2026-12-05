@@ -5,6 +5,7 @@ import MainLayout from "./layout/main-layout";
 import HomeView from "./home/home-view";
 import UserListView from "./users/user-list-view";
 import RegisterView from "./register/register-view";
+import UpdateProfileView from "./profile/update-profile-view";
 
 const routeConfig = createBrowserRouter([
   {
@@ -26,6 +27,10 @@ const routeConfig = createBrowserRouter([
       {
         path: "/users",
         Component: UserListView,
+      },
+      {
+        path: "/update-profile",
+        Component: UpdateProfileView,
       },
     ],
   },

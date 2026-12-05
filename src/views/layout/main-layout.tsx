@@ -17,8 +17,7 @@ import {
   SideNavItem,
   SideNavSection,
 } from "@astryxdesign/core/SideNav";
-import { useContext } from "react";
-import { LoadingContext } from "../../common/useLoadingHooks";
+import { useLoading } from "../../common/useLoadingHooks";
 import { cn } from "../../common/helpers";
 
 const SideBar = () => {
@@ -42,7 +41,7 @@ const SideBar = () => {
       <SideNavSection title="Organization">
         <SideNavItem label="Team" icon={UsersIcon} href="/users" />
         <SideNavItem label="Settings" icon={SettingsIcon} href="#">
-          <SideNavItem label="Profile" icon={UserIcon} href="/profile" />
+          <SideNavItem label="Profile" icon={UserIcon} href="/update-profile" />
         </SideNavItem>
       </SideNavSection>
     </SideNav>
@@ -50,7 +49,7 @@ const SideBar = () => {
 };
 
 const MainLayout = () => {
-  const { isLoading } = useContext(LoadingContext);
+  const { isLoading } = useLoading();
 
   return (
     <AppShell
