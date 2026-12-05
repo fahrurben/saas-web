@@ -1,6 +1,7 @@
-import { AppShell, Layout } from "@astryxdesign/core";
+import { AppShell, Layout, Spinner } from "@astryxdesign/core";
 import { Outlet } from "react-router";
 import { NavIcon } from "@astryxdesign/core/NavIcon";
+
 import {
   ChartBarIcon as ChartIcon,
   FolderIcon,
@@ -9,12 +10,16 @@ import {
 } from "@heroicons/react/24/outline";
 import { HomeIcon } from "@heroicons/react/24/solid";
 import { CubeIcon as PackageIcon } from "@heroicons/react/24/outline";
+import { UserIcon } from "@heroicons/react/24/outline";
 import {
   SideNav,
   SideNavHeading,
   SideNavItem,
   SideNavSection,
 } from "@astryxdesign/core/SideNav";
+import { useContext } from "react";
+import { LoadingContext } from "../../common/useLoadingHooks";
+import { cn } from "../../common/helpers";
 
 const SideBar = () => {
   return (
@@ -36,20 +41,39 @@ const SideBar = () => {
       </SideNavSection>
       <SideNavSection title="Organization">
         <SideNavItem label="Team" icon={UsersIcon} href="/users" />
-        <SideNavItem label="Settings" icon={SettingsIcon} href="#" />
+        <SideNavItem label="Settings" icon={SettingsIcon} href="#">
+          <SideNavItem label="Profile" icon={UserIcon} href="/profile" />
+        </SideNavItem>
       </SideNavSection>
     </SideNav>
   );
 };
 
 const MainLayout = () => {
+  const { isLoading } = useContext(LoadingContext);
+
   return (
     <AppShell
       contentPadding={6}
       style={{ minHeight: "100%" }}
       sideNav={<SideBar />}
     >
-      <Layout content={<Outlet />} />
+      <Layout
+        content={
+          <>
+            <Outlet />
+            {isLoading && (
+              <div
+                className={cn(
+                  "absolute inset-0 bg-[#e5e7eb]/30 z-50 flex justify-center items-center",
+                )}
+              >
+                <Spinner size="xl" />
+              </div>
+            )}
+          </>
+        }
+      />
     </AppShell>
   );
 };

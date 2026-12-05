@@ -20,7 +20,7 @@ import {
   type TableFilterState,
 } from "@astryxdesign/core/Table";
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { boolLabel, debounceValue } from "../../common/helpers";
 import { useGetUsersService } from "../../services/api/users";
 import { useAuthProtected } from "../../services/auth/auth-context";
@@ -28,6 +28,7 @@ import { PAGE_SIZE } from "../../services/constant";
 import type { User } from "../../services/types/user";
 import InviteModal from "./invite-modal";
 import PermissionModal from "./permission-modal";
+import { LoadingContext } from "../../common/useLoadingHooks";
 
 const fields = [
   { key: "id", type: "number", label: "ID" },

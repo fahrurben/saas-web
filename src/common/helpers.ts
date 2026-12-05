@@ -2,6 +2,8 @@ import { useToast } from "@astryxdesign/core";
 import type { AxiosError } from "axios";
 import type { ApiErrorResponse } from "../services/types/common";
 import { useEffect, useState } from "react";
+import { twMerge } from "tailwind-merge";
+import { clsx, type ClassValue } from "clsx";
 
 export function boolLabel(val: boolean): string {
   return val === true ? "Yes" : "No";
@@ -43,4 +45,8 @@ export function debounceValue<T>(value: T, delay = 300) {
   }, [value, delay]);
 
   return debouncedValue;
+}
+
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
 }

@@ -104,6 +104,7 @@ function PermissionModal({
               label="Save"
               variant="primary"
               onClick={handleSubmit(onSubmit)}
+              isLoading={updateMutation.isPending}
             />
           </HStack>
         </LayoutFooter>

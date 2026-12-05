@@ -6,6 +6,7 @@ import { LayerProvider } from "@astryxdesign/core/Layer";
 import routeConfig from "./route.config.tsx";
 import { AuthProvider } from "../services/auth/auth-context.tsx";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LoadingContextProvider } from "../common/useLoadingHooks.tsx";
 
 const queryClient = new QueryClient();
 
@@ -16,7 +17,9 @@ const ContainerApp = () => {
         <AuthProvider>
           <QueryClientProvider client={queryClient}>
             <LayerProvider toast={{ position: "bottomEnd" }}>
-              <RouterProvider router={routeConfig}></RouterProvider>
+              <LoadingContextProvider>
+                <RouterProvider router={routeConfig}></RouterProvider>
+              </LoadingContextProvider>
             </LayerProvider>
           </QueryClientProvider>
         </AuthProvider>
