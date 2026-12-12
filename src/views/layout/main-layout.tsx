@@ -11,6 +11,7 @@ import {
 import { HomeIcon } from "@heroicons/react/24/solid";
 import { CubeIcon as PackageIcon } from "@heroicons/react/24/outline";
 import { UserIcon } from "@heroicons/react/24/outline";
+import { CreditCardIcon } from "@heroicons/react/24/outline";
 import {
   SideNav,
   SideNavHeading,
@@ -42,6 +43,11 @@ const SideBar = () => {
         <SideNavItem label="Team" icon={UsersIcon} href="/users" />
         <SideNavItem label="Settings" icon={SettingsIcon} href="#">
           <SideNavItem label="Profile" icon={UserIcon} href="/update-profile" />
+          <SideNavItem
+            label="Subscription"
+            icon={CreditCardIcon}
+            href="/subscription"
+          />
         </SideNavItem>
       </SideNavSection>
     </SideNav>

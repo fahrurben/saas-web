@@ -4,6 +4,7 @@ import type { ApiErrorResponse } from "../services/types/common";
 import { useEffect, useState } from "react";
 import { twMerge } from "tailwind-merge";
 import { clsx, type ClassValue } from "clsx";
+import moment from "moment";
 
 export function boolLabel(val: boolean): string {
   return val === true ? "Yes" : "No";
@@ -49,4 +50,11 @@ export function debounceValue<T>(value: T, delay = 300) {
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
+}
+
+export function formatStdDate(date: Date | null) {
+  if (date === null) {
+    return "";
+  }
+  return moment(date).format("DD MMM YYYY");
 }

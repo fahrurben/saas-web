@@ -20,10 +20,16 @@ export function useAuthenticatedQuery<TData = unknown, TError = Error>(
     enabled: Boolean(token) && isAuthReady,
     queryFn: async () => {
       setIsLoading(true);
-      const response = await apiClient.get(endpoint, {});
-      setIsLoading(false);
-      return response.data;
+      try {
+        const response = await apiClient.get(endpoint, {});
+        setIsLoading(false);
+        return response.data;
+      } catch (error) {
+        setIsLoading(false);
+        return null;
+      }
     },
+    retry: options?.retry ?? false,
     ...options,
   });
 }
