@@ -53,14 +53,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     const resId = apiClient.interceptors.response.use(
       (res) => res,
       async (err) => {
+        const req = err.config;
         if (err.response?.status === 401) {
           let newToken = "";
-          if (refreshToken) {
-            newToken = await doRefreshToken(refreshToken);
-          }
+
+          newToken = await doRefreshToken();
+          setToken(newToken);
 
           if (newToken === "") {
             logout();
+          } else {
+            return apiClient(req);
           }
         }
         return Promise.reject(err);
@@ -72,7 +75,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       apiClient.interceptors.request.eject(reqId);
       apiClient.interceptors.response.eject(resId);
     };
-  }, [token]);
+  }, [token, refreshToken]);
 
   const login = async (email: string, password: string) => {
     try {
@@ -84,12 +87,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
       setIsLoading(false);
 
-      const { access, refreshToken } = res.data;
+      const { access, refresh } = res.data;
 
       setToken(access);
       setRefreshToken(refreshToken);
       localStorage.setItem(AUTH_TOKEN_KEY, access);
-      localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+      localStorage.setItem(REFRESH_TOKEN_KEY, refresh);
 
       let tokenExpiry = new Date(Date.now() + TOKEN_DURATION * 60 * 60 * 1000);
       setTokenExpiry(tokenExpiry);
@@ -98,11 +101,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   };
 
-  const doRefreshToken = async (refreshToken: string): Promise<string> => {
+  const doRefreshToken = async (): Promise<string> => {
     try {
-      const res = await axios.get(
-        API_URL + "/accounts/refresh-token?refreshToken=" + refreshToken,
-      );
+      let refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY);
+      const res = await axios.post(API_URL + "/accounts/refresh-token", {
+        refreshToken: refreshToken,
+      });
 
       const { access } = res.data;
       setToken(access);
