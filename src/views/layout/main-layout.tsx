@@ -1,5 +1,11 @@
-import { AppShell, Layout, Spinner } from "@astryxdesign/core";
-import { Outlet } from "react-router";
+import {
+  AppShell,
+  Icon,
+  IconButton,
+  Layout,
+  Spinner,
+} from "@astryxdesign/core";
+import { Outlet, useLocation, useNavigate } from "react-router";
 import { NavIcon } from "@astryxdesign/core/NavIcon";
 
 import {
@@ -12,6 +18,7 @@ import { HomeIcon } from "@heroicons/react/24/solid";
 import { CubeIcon as PackageIcon } from "@heroicons/react/24/outline";
 import { UserIcon } from "@heroicons/react/24/outline";
 import { CreditCardIcon } from "@heroicons/react/24/outline";
+import { PowerIcon } from "@heroicons/react/24/outline";
 import {
   SideNav,
   SideNavHeading,
@@ -20,8 +27,13 @@ import {
 } from "@astryxdesign/core/SideNav";
 import { useLoading } from "../../common/useLoadingHooks";
 import { cn } from "../../common/helpers";
+import { useAuth } from "../../services/auth/auth-context";
 
 const SideBar = () => {
+  const { isAuthenticated, profile, logout } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
   return (
     <SideNav
       header={
@@ -30,23 +42,43 @@ const SideBar = () => {
             <NavIcon icon={<PackageIcon style={{ width: 16, height: 16 }} />} />
           }
           heading="SAAS STARTER"
-          headingHref="#"
+          headingHref="/"
         />
       }
     >
+      <div className="px-2 flex justify-between leading-[1.8]">
+        Hi, {profile?.user?.full_name}
+        <IconButton
+          label="Logout"
+          icon={<Icon icon={PowerIcon} color="inherit" />}
+          onClick={() => {
+            logout();
+            navigate("/login");
+          }}
+        />
+      </div>
       <SideNavSection title="Main" isHeaderHidden>
-        <SideNavItem label="Dashboard" icon={HomeIcon} isSelected href="#" />
-        <SideNavItem label="Analytics" icon={ChartIcon} href="#" />
-        <SideNavItem label="Projects" icon={FolderIcon} href="#" />
+        <SideNavItem
+          label="Dashboard"
+          icon={HomeIcon}
+          isSelected={location.pathname === "/"}
+          href="/"
+        />
       </SideNavSection>
       <SideNavSection title="Organization">
-        <SideNavItem label="Team" icon={UsersIcon} href="/users" />
+        <SideNavItem
+          label="Team"
+          icon={UsersIcon}
+          href="/users"
+          isSelected={location.pathname === "/users"}
+        />
         <SideNavItem label="Settings" icon={SettingsIcon} href="#">
           <SideNavItem label="Profile" icon={UserIcon} href="/update-profile" />
           <SideNavItem
             label="Subscription"
             icon={CreditCardIcon}
             href="/subscription"
+            isSelected={location.pathname === "/subscription"}
           />
         </SideNavItem>
       </SideNavSection>

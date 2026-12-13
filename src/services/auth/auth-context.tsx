@@ -1,11 +1,12 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import type { Tokens } from "../types/tokens";
-import { AUTH_TOKEN_KEY, REFRESH_TOKEN_KEY } from "./config";
+import { AUTH_TOKEN_KEY, PROFILE_KEY, REFRESH_TOKEN_KEY } from "./config";
 import axios from "axios";
 import { API_URL, TOKEN_DURATION } from "../constant";
 import { useNavigate } from "react-router";
 import { apiClient } from "../api/axios-client";
+import type { Profile } from "../types/user";
 
 export type TokensInfo = Tokens | null;
 
@@ -22,6 +23,7 @@ interface AuthContextType {
   isLoading: boolean;
   tokenExpiry: Date | null;
   isAuthReady: boolean;
+  profile: Profile | null;
   login: (email: string, password: string) => Promise<void>;
   doRefreshToken: (refreshToken: string) => Promise<string>;
   logout: () => void;
@@ -41,6 +43,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   );
   const [tokenExpiry, setTokenExpiry] = useState<Date | null>(null);
   const [isAuthReady, setIsAuthReady] = useState(false);
+  const [profile, setProfile] = useState<Profile | null>(() => {
+    if (localStorage.getItem(PROFILE_KEY) !== null) {
+      return JSON.parse(localStorage.getItem(PROFILE_KEY));
+    }
+  });
 
   useEffect(() => {
     const reqId = apiClient.interceptors.request.use((config) => {
@@ -87,12 +94,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
       setIsLoading(false);
 
-      const { access, refresh } = res.data;
+      const { access, refresh, user_profile } = res.data;
 
       setToken(access);
       setRefreshToken(refreshToken);
+      setProfile(user_profile);
       localStorage.setItem(AUTH_TOKEN_KEY, access);
       localStorage.setItem(REFRESH_TOKEN_KEY, refresh);
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(user_profile));
 
       let tokenExpiry = new Date(Date.now() + TOKEN_DURATION * 60 * 60 * 1000);
       setTokenExpiry(tokenExpiry);
@@ -122,9 +131,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setToken(null);
     setRefreshToken(null);
     setTokenExpiry(null);
+    setProfile(null);
 
     localStorage.removeItem(AUTH_TOKEN_KEY);
     localStorage.removeItem(REFRESH_TOKEN_KEY);
+    localStorage.removeItem(PROFILE_KEY);
   };
 
   return (
@@ -136,6 +147,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         isLoading,
         tokenExpiry,
         isAuthReady,
+        profile,
         login,
         logout,
         doRefreshToken,

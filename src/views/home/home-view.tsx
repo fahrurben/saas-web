@@ -27,7 +27,7 @@ const HomeView = () => {
 
   return (
     <VStack gap={4} padding={6}>
-      <Heading level={3}>Page Content</Heading>
+      <Heading level={3}>SAAS STARTER</Heading>
       <Text type="body">
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
         tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
