@@ -72,7 +72,8 @@ const LoginView = () => {
                     label={t("password")}
                     type="password"
                   ></FormTextInput>
-                  <div className="flex justify-end">
+                  <div className="flex justify-between">
+                    <a href="/register">Register</a>
                     <Button variant="primary" label="Submit" type="submit" />
                   </div>
                 </form>
